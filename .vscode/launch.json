@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:SideKick}",
+            "name": "Debug SideKick",
+            "target": "SideKick",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug SideKick"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:SideKick}",
+            "name": "Release SideKick",
+            "target": "SideKick",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release SideKick"
+        }
+    ]
+}
