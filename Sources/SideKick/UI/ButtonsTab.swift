@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import SwiftUI
 
 struct ButtonsTab: View {
@@ -457,6 +458,8 @@ struct ShortcutRecorder: View {
     let onCancel: () -> Void
 
     @State private var monitor: Any?
+    @State private var resignObserver: NSObjectProtocol?
+    @State private var hotKeyModeToken: UnsafeMutableRawPointer?
     @State private var liveModifiers = ""
 
     var body: some View {
@@ -474,6 +477,18 @@ struct ShortcutRecorder: View {
     }
 
     private func start() {
+        // macOS handles its own shortcuts (⌃⇧⌘4 screenshots, ⌘Space Spotlight, ⌃← Spaces…)
+        // before any app sees the keys. Turn them off while recording so they can be
+        // recorded too. Needs Accessibility access, which SideKick already has.
+        if hotKeyModeToken == nil {
+            hotKeyModeToken = PushSymbolicHotKeyMode(OptionBits(kHIHotKeyModeAllDisabled))
+        }
+        // Never leave the system shortcuts off once the user leaves the window:
+        // switching apps or closing Settings ends recording.
+        resignObserver = NotificationCenter.default.addObserver(
+            forName: NSWindow.didResignKeyNotification, object: nil, queue: .main
+        ) { _ in onCancel() }
+
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { event in
             if event.type == .flagsChanged {
                 liveModifiers = KeyShortcut.symbols(for: KeyShortcut.cgFlags(from: event.modifierFlags))
@@ -492,5 +507,9 @@ struct ShortcutRecorder: View {
     private func stop() {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+        if let resignObserver { NotificationCenter.default.removeObserver(resignObserver) }
+        resignObserver = nil
+        if let hotKeyModeToken { PopSymbolicHotKeyMode(hotKeyModeToken) }
+        hotKeyModeToken = nil
     }
 }
