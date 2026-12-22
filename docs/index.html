@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideKick: program your mouse buttons on Mac</title>
+  <meta name="description" content="SideKick is a free, open-source macOS menu bar app that lets you program your mouse's side and middle buttons and adds smooth scrolling. Works with any mouse, no vendor software needed.">
+  <link rel="canonical" href="https://vishwanath16.github.io/SideKick/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SideKick: give your mouse buttons a job">
+  <meta property="og:description" content="Free, open-source mouse button and smooth scrolling app for macOS. Click, double click and hold actions, per-app profiles, and trackpad-style scrolling for any mouse.">
+  <meta property="og:url" content="https://vishwanath16.github.io/SideKick/">
+  <meta property="og:image" content="https://vishwanath16.github.io/SideKick/icon.png">
+  <meta name="theme-color" content="#1f1d5c">
+  <meta name="sk-download" content="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="SideKick home">
+        <img src="icon.png" width="28" height="28" alt="">
+        <span>SideKick</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#scrolling">Scrolling</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/vishwanath16/SideKick" aria-label="SideKick on GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a class="btn btn-small" href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip" data-download>Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="ripples" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <img class="hero-icon" src="icon.png" width="112" height="112" alt="">
+        <h1>Your mouse has extra buttons.<br><span>Now they do something.</span></h1>
+        <p class="lead">SideKick lets you program your mouse's side and middle buttons on macOS and gives any mouse wheel smooth, trackpad-style scrolling. No vendor software, no account, just a tiny menu bar app.</p>
+        <div class="cta">
+          <a class="btn btn-large" href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip" data-download>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-ghost btn-large" href="https://github.com/vishwanath16/SideKick">View source</a>
+        </div>
+        <p class="meta">Version 1.0.0 · macOS 13 Ventura or later · Apple Silicon and Intel · Free and open source (MIT)</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 id="shots-title" class="visually-hidden">Screenshots</h2>
+        <div class="gallery">
+          <div class="tabs" role="tablist" aria-label="Screenshots">
+            <button role="tab" id="tab-buttons" aria-controls="shot-buttons">Buttons</button>
+            <button role="tab" id="tab-scrolling" aria-controls="shot-scrolling">Scrolling</button>
+            <button role="tab" id="tab-general" aria-controls="shot-general">General</button>
+          </div>
+
+          <figure class="shot" role="tabpanel" id="shot-buttons" aria-labelledby="tab-buttons">
+            <div class="frame"><img src="screenshots/buttons.png" width="620" height="688" alt="SideKick Buttons tab: the middle button, Button 4 and Button 5, each with a Click action"></div>
+            <figcaption>
+              <h3>Add a button by pressing it</h3>
+              <p>Point inside the box and click a side or middle button. SideKick adds it and you choose what Click, Double Click and Hold should do.</p>
+              <ul>
+                <li>Record any keyboard shortcut</li>
+                <li>Pick a system, browser, editing or media action</li>
+                <li>Switch to a per-app profile at the top</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-scrolling" aria-labelledby="tab-scrolling">
+            <div class="frame"><img src="screenshots/scrolling.png" width="620" height="688" alt="SideKick Scrolling tab: smoothness, trackpad simulation, reverse direction, speed and keyboard modifiers" loading="lazy"></div>
+            <figcaption>
+              <h3>Scrolling that feels like a trackpad</h3>
+              <p>Smooth scrolling and momentum for a plain mouse wheel. Trackpads and the Magic Mouse are left alone.</p>
+              <ul>
+                <li>Smoothness, speed and acceleration</li>
+                <li>Reverse the wheel without touching the trackpad</li>
+                <li>Hold a key to scroll sideways, zoom or go fast</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-general" aria-labelledby="tab-general">
+            <div class="frame"><img src="screenshots/general.png" width="620" height="688" alt="SideKick General tab: enable switch, start at login, hold and double click timing, button tester and settings file" loading="lazy"></div>
+            <figcaption>
+              <h3>Set it once and forget it</h3>
+              <p>SideKick starts at login and saves every change as you make it.</p>
+              <ul>
+                <li>Tune how long a Hold takes and how fast a Double Click is</li>
+                <li>The button tester shows which number your mouse sends</li>
+                <li>Export your settings and import them on another Mac</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Every button, every app, any mouse</h2>
+        <p class="sub">Cheap mice often come with side buttons and no Mac software. SideKick fills the gap.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="ficon" style="--c:#4f7cff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></svg></div>
+            <h3>Click, double click, hold</h3>
+            <p>Each button gets up to three actions. Program the middle button and any side buttons: Button 4, Button 5 and beyond.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#8b5cf6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+            <h3>Any keyboard shortcut</h3>
+            <p>Press the keys you want and SideKick records them. Great for app-specific commands like brush size in Photoshop or Find in your editor.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
+            <h3>System actions</h3>
+            <p>Mission Control, App Exposé, Show Desktop, Launchpad, switch Spaces, Spotlight, screenshots and Lock Screen.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#ff9f0a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/><path d="M3 4h18"/></svg></div>
+            <h3>Browser and editing</h3>
+            <p>Back and Forward, new tab, close tab, reopen tab, next and previous tab. Copy, cut, paste, undo and redo.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#ff375f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+            <h3>Media and apps</h3>
+            <p>Play or pause, next and previous track, volume and mute. Or open any app with one press. You can also turn a button off.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#30d158"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg></div>
+            <h3>Per-app profiles</h3>
+            <p>Give a button a different job in Chrome, Photoshop or any other app. Buttons you don't customize use your All Apps settings.</p>
+          </article>
+        </div>
+        <ul class="extras">
+          <li>Lives in the menu bar, no Dock icon</li>
+          <li>Starts at login</li>
+          <li>Saves automatically</li>
+          <li>Export and import settings</li>
+          <li>Built-in button tester</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section stats-section" aria-label="Size and privacy">
+      <div class="wrap stats">
+        <div><strong>&lt; 1 MB</strong><span>download, a universal app for Apple Silicon and Intel</span></div>
+        <div><strong>0</strong><span>network connections: nothing leaves your Mac</span></div>
+        <div><strong>0</strong><span>third-party dependencies, all native Swift and SwiftUI</span></div>
+        <div><strong>0</strong><span>accounts, ads or analytics</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="scrolling" aria-labelledby="scrolling-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Scrolling</p>
+          <h2 id="scrolling-title">A mouse wheel that scrolls like a trackpad</h2>
+          <p class="sub">SideKick only touches mouse wheels. Trackpads and the Magic Mouse keep working exactly as they do now.</p>
+          <ul class="checks">
+            <li><strong>Smooth scrolling.</strong> Off, Regular or High, so pages glide instead of jumping line by line.</li>
+            <li><strong>Trackpad simulation.</strong> Momentum, and swiping between pages in Safari.</li>
+            <li><strong>Reverse direction for the mouse only.</strong> Keep natural scrolling on the trackpad and the classic direction on the wheel.</li>
+            <li><strong>Speed, acceleration and precision.</strong> Turn the wheel slowly for fine control.</li>
+          </ul>
+        </div>
+        <div class="keys-card">
+          <h3>Hold a key while you scroll</h3>
+          <table class="keys">
+            <tbody>
+              <tr><td><kbd>⇧</kbd></td><td>Scroll horizontally</td></tr>
+              <tr><td><kbd>⌘</kbd></td><td>Zoom in or out</td></tr>
+              <tr><td><kbd>⌃</kbd></td><td>Scroll swiftly</td></tr>
+              <tr><td><kbd>⌥</kbd></td><td>Scroll precisely</td></tr>
+            </tbody>
+          </table>
+          <p>These are the defaults. You can change each key in the Scrolling tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <p class="eyebrow">Install</p>
+        <h2 id="install-title">Up and running in a minute</h2>
+        <ol class="steps">
+          <li>
+            <h3>Download and move to Applications</h3>
+            <p>Open <code>SideKick.zip</code> to unzip it, then drag <b>SideKick.app</b> into your Applications folder.</p>
+          </li>
+          <li>
+            <h3>Allow it to open</h3>
+            <p>SideKick is free and isn't notarized by Apple, so macOS blocks it the first time. Close the warning (don't move it to the Trash), open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p>
+            <p class="alt">Or in Terminal: <code>xattr -dr com.apple.quarantine /Applications/SideKick.app</code></p>
+          </li>
+          <li>
+            <h3>Allow Accessibility access</h3>
+            <p>Turn on SideKick in <b>System Settings → Privacy &amp; Security → Accessibility</b>. It starts working right away. Then click the mouse icon in the menu bar and choose <b>Settings…</b></p>
+          </li>
+        </ol>
+        <p class="note">You can check the download against the <code>.sha256</code> file on the <a href="https://github.com/vishwanath16/SideKick/releases/latest">release page</a>: <code>shasum -a 256 SideKick.zip</code></p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. SideKick is open source under the MIT license, with no ads, subscriptions or upsells. If it's useful to you, you can <a href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener">buy me a coffee</a>, but that's entirely optional.</p>
+        </details>
+        <details>
+          <summary>Will it work with my mouse?</summary>
+          <p>Almost certainly. SideKick works with any USB or Bluetooth mouse that sends standard button events, whatever the brand. Open the General tab and press a button: the button tester shows which number it sends. If a button shows up there, you can program it.</p>
+        </details>
+        <details>
+          <summary>Does it change my trackpad or Magic Mouse?</summary>
+          <p>No. The scrolling features apply only to mouse wheels. Trackpads and the Magic Mouse are left untouched.</p>
+        </details>
+        <details>
+          <summary>Why does it need Accessibility access?</summary>
+          <p>macOS requires this permission for any app that reads mouse buttons or sends keystrokes. SideKick uses it only to see button presses and scroll events and to perform the actions you set. It has no network code, so nothing is recorded or uploaded.</p>
+        </details>
+        <details>
+          <summary>Does it work on Intel Macs?</summary>
+          <p>Yes. SideKick is a universal app for Apple Silicon and Intel Macs running macOS 13 Ventura or later.</p>
+        </details>
+        <details>
+          <summary>Will it slow down my Mac?</summary>
+          <p>No. SideKick is a small native app that sits in the menu bar and uses very little CPU or memory.</p>
+        </details>
+        <details>
+          <summary>Where are my settings stored?</summary>
+          <p>In <code>~/Library/Application Support/SideKick/config.json</code>. You can also export them from the General tab and import them on another Mac.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall it?</summary>
+          <p>Choose <b>Quit SideKick</b> from the menu bar icon and move SideKick from Applications to the Trash. To remove your settings too, delete the <code>SideKick</code> folder in <code>~/Library/Application Support</code>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section final" aria-labelledby="final-title">
+      <div class="wrap final-inner">
+        <h2 id="final-title">Give your side buttons something to do.</h2>
+        <div class="cta">
+          <a class="btn btn-large" href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip" data-download>Download SideKick 1.0.0</a>
+          <a class="btn btn-coffee btn-large" href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        </div>
+        <p class="meta">macOS 13 or later · Apple Silicon and Intel · <a href="https://github.com/vishwanath16/SideKick/releases">All releases</a> · <a href="https://github.com/vishwanath16/SideKick/issues">Report a bug</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>SideKick is open source under the <a href="https://github.com/vishwanath16/SideKick/blob/main/LICENSE">MIT License</a>. Not affiliated with Apple.</p>
+      <p>Made by <a href="https://x.com/vishwanath_code">@vishwanath_code</a>. This site uses no cookies, analytics or trackers.</p>
+    </div>
+  </footer>
+
+  <dialog id="download-dialog" aria-labelledby="dl-title" data-state="choose">
+    <form method="dialog" class="dl-close-form"><button class="dl-close" aria-label="Close">×</button></form>
+
+    <div class="dl-choose">
+      <div class="dl-cup" aria-hidden="true">☕</div>
+      <h2 id="dl-title">SideKick is free</h2>
+      <p>If it makes your mouse more useful, you can buy me a coffee. It's completely optional, and the download is the same either way.</p>
+      <div class="dl-actions">
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener" data-coffee>☕ Buy me a coffee &amp; download</a>
+        <a class="btn btn-ghost-dark" href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip" data-plain-download>Just download</a>
+      </div>
+    </div>
+
+    <div class="dl-started">
+      <h2><span class="dl-thanks">Thank you! </span>Your download is starting</h2>
+      <ol>
+        <li>Unzip <b>SideKick.zip</b> and drag SideKick to <b>Applications</b>.</li>
+        <li>On first launch, close the warning, then click <b>Open Anyway</b> in System Settings → Privacy &amp; Security.</li>
+        <li>Turn on SideKick under <b>Accessibility</b> when it asks.</li>
+      </ol>
+      <p class="dl-small">Didn't start? <a href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip">Download directly</a> · <a href="#install" data-close>Full install guide</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

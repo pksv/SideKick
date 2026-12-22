@@ -17,8 +17,18 @@ jobs:
       - name: Build universal app
         run: VERSION="${GITHUB_REF_NAME#v}" ./build.sh release
 
+      # The website links to releases/latest/download/SideKick.zip, so every
+      # release also carries a copy under that fixed name, plus its checksum.
+      - name: Add fixed-name download and checksum
+        run: |
+          cp build/SideKick-*.zip build/SideKick.zip
+          cd build && shasum -a 256 SideKick.zip > SideKick.zip.sha256
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/SideKick-*.zip
+          files: |
+            build/SideKick-*.zip
+            build/SideKick.zip
+            build/SideKick.zip.sha256
           generate_release_notes: true

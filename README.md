@@ -9,6 +9,11 @@
   Free and open source. Works with any mouse, no vendor software needed.
 </p>
 
+<p align="center">
+  <a href="https://vishwanath16.github.io/SideKick/"><b>Website</b></a> ·
+  <a href="https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip"><b>Download</b></a>
+</p>
+
 ---
 
 Cheap mice often have extra side buttons but no software for Mac. SideKick lets you program those
@@ -54,7 +59,7 @@ so you only set it up once.
 
 ## Install
 
-1. Download `SideKick-x.y.z.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download [SideKick.zip](https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip) from the [latest release](../../releases/latest) and unzip it.
 2. Move **SideKick.app** to your **Applications** folder.
 3. Open it. The app isn't notarized by Apple, so the first time macOS will block it. To allow it:
    - Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
