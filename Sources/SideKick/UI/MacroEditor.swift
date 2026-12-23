@@ -6,6 +6,8 @@ struct MacroEditor: View {
     let onCancel: () -> Void
 
     @State private var isRecording = false
+    /// The step whose delay is being typed.
+    @FocusState private var focusedStep: UUID?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -29,6 +31,26 @@ struct MacroEditor: View {
                             .textFieldStyle(.roundedBorder)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 64)
+                            .focused($focusedStep, equals: step.id)
+                            .overlay {
+                                if focusedStep == step.id {
+                                    RoundedRectangle(cornerRadius: 6)
+                                        .stroke(Color.accentColor, lineWidth: 2)
+                                        .allowsHitTesting(false)
+                                } else {
+                                    // In a list, a clicked text field waits about half a second (the
+                                    // double-click time) before it takes focus. A button doesn't wait.
+                                    Button { focusedStep = step.id } label: {
+                                        Color.clear.contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .focusable(false)
+                                    .accessibilityHidden(true)
+                                    .onContinuousHover { phase in
+                                        if case .active = phase { NSCursor.iBeam.set() } else { NSCursor.arrow.set() }
+                                    }
+                                }
+                            }
                             .help("Milliseconds to wait before the next step")
                         Text("ms").foregroundStyle(.secondary)
                         Stepper("Delay", value: $step.delay, in: Macro.delayRange, step: 50)
