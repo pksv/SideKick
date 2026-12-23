@@ -89,5 +89,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "sidekick-mouse ${VERSION}" -m "Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
-          git push origin HEAD
+          # Another app's release may have updated the tap meanwhile: rebase and retry.
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && exit 1
+            git pull --rebase --depth 50 origin main
+          done
           echo "### Homebrew cask updated to ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
