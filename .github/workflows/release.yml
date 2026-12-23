@@ -32,3 +32,13 @@ jobs:
             build/SideKick.zip
             build/SideKick.zip.sha256
           generate_release_notes: true
+
+  # Releases published by this workflow's token don't trigger other workflows,
+  # so call the tap update directly.
+  update-tap:
+    needs: release
+    uses: ./.github/workflows/update-tap.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
