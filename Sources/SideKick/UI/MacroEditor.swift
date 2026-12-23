@@ -26,9 +26,13 @@ struct MacroEditor: View {
                             set: { step.delay = min(max($0, Macro.delayRange.lowerBound), Macro.delayRange.upperBound) }
                         ), format: .number)
                             .labelsHidden()
+                            .textFieldStyle(.roundedBorder)
                             .multilineTextAlignment(.trailing)
-                            .frame(width: 60)
+                            .frame(width: 64)
+                            .help("Milliseconds to wait before the next step")
                         Text("ms").foregroundStyle(.secondary)
+                        Stepper("Delay", value: $step.delay, in: Macro.delayRange, step: 50)
+                            .labelsHidden()
                         Button {
                             macro.steps.removeAll { $0.id == step.id }
                         } label: {
