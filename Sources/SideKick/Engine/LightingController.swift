@@ -38,6 +38,7 @@ final class LightingController: ObservableObject {
     private var timer: DispatchSourceTimer?
     private var effectStart = ProcessInfo.processInfo.systemUptime
     private var lastClick: TimeInterval?
+    private var clicks = 0
     private var activity: NSObjectProtocol?
 
     // Main thread only.
@@ -54,10 +55,13 @@ final class LightingController: ObservableObject {
             }
     }
 
-    /// Called for every mouse press; restarts the Fade on Click effect.
+    /// Called for every mouse press; drives the effects that react to clicks.
     func mouseClicked() {
         let now = ProcessInfo.processInfo.systemUptime
-        queue.async { self.lastClick = now }
+        queue.async {
+            self.lastClick = now
+            self.clicks += 1
+        }
     }
 
     // MARK: Permission
@@ -77,7 +81,7 @@ final class LightingController: ObservableObject {
 
     /// Left and right clicks don't go through MouseMonitor, so watch them here, only while needed.
     private func updateClickMonitors(_ s: LightingSettings) {
-        let needed = s.enabled && s.effect == .clickFade
+        let needed = s.enabled && s.effect.usesClicks
         if needed, clickMonitors.isEmpty {
             let mask: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown]
             if let m = NSEvent.addGlobalMonitorForEvents(matching: mask, handler: { [weak self] _ in self?.mouseClicked() }) {
@@ -98,9 +102,10 @@ final class LightingController: ObservableObject {
     // MARK: Engine (on `queue`)
 
     private func apply(_ new: LightingSettings) {
-        if new.effect != settings.effect || new.enabled != settings.enabled {
+        if new.effect != settings.effect || new.colorMode != settings.colorMode || new.enabled != settings.enabled {
             effectStart = ProcessInfo.processInfo.systemUptime
             lastClick = nil
+            clicks = 0
         }
         settings = new
         if new.enabled {
@@ -169,7 +174,8 @@ final class LightingController: ObservableObject {
     private func sendFrame() -> Bool {
         guard let device else { return false }
         let now = ProcessInfo.processInfo.systemUptime
-        let color = settings.color(at: now - effectStart, sinceClick: lastClick.map { now - $0 })
+        let color = settings.color(at: now - effectStart, sinceClick: lastClick.map { now - $0 }, clicks: clicks)
+            .scaled(by: settings.idleMinutes > 0 ? settings.idleFactor(idle: Self.idleTime()) : 1)
         let packet = Self.packet(for: color)
         let result = IOHIDDeviceSetReport(device, kIOHIDReportTypeFeature, CFIndex(Self.reportID), packet, packet.count)
         guard result == kIOReturnSuccess else {
@@ -180,6 +186,12 @@ final class LightingController: ObservableObject {
             return false
         }
         return true
+    }
+
+    /// Seconds since the mouse or keyboard was last used.
+    private static func idleTime() -> TimeInterval {
+        guard let anyInput = CGEventType(rawValue: ~0) else { return 0 } // kCGAnyInputEventType
+        return CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
     }
 
     static func packet(for color: RGBColor) -> [UInt8] {

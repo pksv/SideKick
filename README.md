@@ -53,7 +53,9 @@ so you only set it up once.
   You can change each key in the Scrolling tab.
 
 **Lights & Pointer** (HyperX mice)
-- Control the light on the HyperX Pulsefire Core and Pulsefire FPS Pro: solid, breathing, color cycle, fade on click or off, with color, brightness and speed
+- Control the light on the HyperX Pulsefire Core and Pulsefire FPS Pro: solid, breathing, heartbeat, candle, color cycle, fade on click, change on click or off, with brightness and speed
+- Every effect works with a single color, 2 to 12 colors you choose, or a 12-color rainbow
+- Optionally turn the light off when you're not using the Mac
 - A separate pointer speed for HyperX mice, with an option to turn acceleration off
 - Lighting needs **System Settings → Privacy & Security → Input Monitoring**, because macOS treats the mouse's lighting connection like a keyboard
 - SideKick doesn't write to the mouse's memory, so lighting works only while SideKick is running. Changing the mouse's own DPI steps or polling rate isn't supported

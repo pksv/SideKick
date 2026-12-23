@@ -26,10 +26,24 @@ struct LightsTab: View {
             }
 
             Section("Effect") {
-                Picker("Effect", selection: lighting.effect) {
+                Picker("Effect", selection: Binding(
+                    get: { store.config.lighting.effect },
+                    set: { new in
+                        var l = store.config.lighting
+                        // Color Cycle starts as a rainbow; the colors can still be changed below.
+                        if new == .colorCycle && l.effect != new && l.colorMode == .single { l.colorMode = .rainbow }
+                        l.effect = new
+                        store.config.lighting = l
+                    })) {
                     ForEach(LightingSettings.Effect.allCases) { Text($0.title).tag($0) }
                 }
-                if store.config.lighting.effect.usesColor {
+                if store.config.lighting.effect != .off {
+                    Picker("Colors", selection: lighting.colorMode) {
+                        ForEach(LightingSettings.ColorMode.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                if store.config.lighting.effect != .off && store.config.lighting.colorMode == .single {
                     ColorPicker("Color", selection: color, supportsOpacity: false)
                     LabeledContent("Presets") {
                         HStack(spacing: 8) {
@@ -48,11 +62,22 @@ struct LightsTab: View {
                         }
                     }
                 }
+                if store.config.lighting.effect != .off && store.config.lighting.colorMode == .multiple {
+                    LabeledContent("Your colors") { colorListRow }
+                }
                 if store.config.lighting.effect != .off {
                     PercentSlider(title: "Brightness", value: lighting.brightness)
                 }
-                if store.config.lighting.effect.usesSpeed {
+                if store.config.lighting.usesSpeed {
                     PercentSlider(title: "Speed", value: lighting.speed)
+                }
+                if store.config.lighting.effect != .off {
+                    Picker("Turn off when idle", selection: lighting.idleMinutes) {
+                        ForEach(LightingSettings.idleChoices, id: \.self) { minutes in
+                            Text(minutes == 0 ? "Never" : minutes == 1 ? "After 1 minute" : "After \(minutes) minutes").tag(minutes)
+                        }
+                    }
+                    .help("Turns the light off while you're not using the mouse or keyboard")
                 }
             }
             .disabled(!store.config.lighting.enabled)
@@ -110,15 +135,49 @@ struct LightsTab: View {
         }
     }
 
+    private var colorListRow: some View {
+        let count = store.config.lighting.colors.count
+        let range = LightingSettings.colorCountRange
+        return HStack(spacing: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(44), spacing: 6), count: 6), alignment: .trailing, spacing: 6) {
+                ForEach(0..<count, id: \.self) { index in
+                    ColorPicker("Color \(index + 1)", selection: listColor(index), supportsOpacity: false).labelsHidden()
+                }
+            }
+            .frame(width: 294)
+            Button {
+                let used = store.config.lighting.colors
+                let new = RGBColor.rainbow.first { !used.contains($0) }
+                store.config.lighting.colors.append(new ?? RGBColor.rainbow[0])
+            } label: { Image(systemName: "plus") }
+                .disabled(count >= range.upperBound)
+                .help("Add a color")
+                .accessibilityLabel("Add a color")
+            Button { store.config.lighting.colors.removeLast() } label: { Image(systemName: "minus") }
+                .disabled(count <= range.lowerBound)
+                .help("Remove the last color")
+                .accessibilityLabel("Remove the last color")
+        }
+    }
+
+    private func listColor(_ index: Int) -> Binding<Color> {
+        // The color panel can still send a change after its color was removed, so check the index.
+        Binding(
+            get: {
+                let colors = store.config.lighting.colors
+                return Color(colors.indices.contains(index) ? colors[index] : .black)
+            },
+            set: { new in
+                guard let c = RGBColor(new), store.config.lighting.colors.indices.contains(index) else { return }
+                store.config.lighting.colors[index] = c
+            })
+    }
+
     private var color: Binding<Color> {
         Binding(
             get: { Color(store.config.lighting.color) },
             set: { new in
-                guard let c = NSColor(new).usingColorSpace(.sRGB) else { return }
-                func byte(_ v: CGFloat) -> UInt8 { UInt8((min(max(v, 0), 1) * 255).rounded()) }
-                store.config.lighting.color = RGBColor(red: byte(c.redComponent),
-                                                       green: byte(c.greenComponent),
-                                                       blue: byte(c.blueComponent))
+                if let c = RGBColor(new) { store.config.lighting.color = c }
             })
     }
 
@@ -132,6 +191,14 @@ struct LightsTab: View {
         ("Purple", RGBColor(red: 150, green: 0, blue: 255)),
         ("White", RGBColor(red: 255, green: 255, blue: 255)),
     ]
+}
+
+private extension RGBColor {
+    init?(_ color: Color) {
+        guard let c = NSColor(color).usingColorSpace(.sRGB) else { return nil }
+        func byte(_ v: CGFloat) -> UInt8 { UInt8((min(max(v, 0), 1) * 255).rounded()) }
+        self.init(red: byte(c.redComponent), green: byte(c.greenComponent), blue: byte(c.blueComponent))
+    }
 }
 
 private extension Color {
