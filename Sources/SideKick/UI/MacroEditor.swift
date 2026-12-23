@@ -1,0 +1,76 @@
+import SwiftUI
+
+struct MacroEditor: View {
+    @State var macro: Macro
+    let onSave: (Macro) -> Void
+    let onCancel: () -> Void
+
+    @State private var isRecording = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Edit Macro").font(.headline)
+            Text("The steps are sent in order. Press the mouse button again to stop a macro that is still playing.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            List {
+                ForEach($macro.steps) { $step in
+                    HStack {
+                        Text(step.shortcut.displayString)
+                        Spacer()
+                        Text("then wait").foregroundStyle(.secondary)
+                        TextField("Delay", value: Binding(
+                            get: { step.delay },
+                            set: { step.delay = min(max($0, Macro.delayRange.lowerBound), Macro.delayRange.upperBound) }
+                        ), format: .number)
+                            .labelsHidden()
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 60)
+                        Text("ms").foregroundStyle(.secondary)
+                        Button {
+                            macro.steps.removeAll { $0.id == step.id }
+                        } label: {
+                            Image(systemName: "minus.circle.fill").foregroundColor(.secondary)
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Remove this step")
+                    }
+                }
+                .onMove { macro.steps.move(fromOffsets: $0, toOffset: $1) }
+            }
+            .frame(height: 220)
+            .overlay {
+                if macro.steps.isEmpty { Text("No steps yet").foregroundStyle(.secondary) }
+            }
+
+            HStack {
+                if isRecording {
+                    ShortcutRecorder(
+                        onRecord: { shortcut in
+                            macro.steps.append(MacroStep(shortcut: shortcut))
+                            isRecording = false
+                        },
+                        onCancel: { isRecording = false }
+                    )
+                    .frame(width: 250)
+                } else {
+                    Button { isRecording = true } label: { Label("Add Key or Shortcut", systemImage: "plus") }
+                }
+                Spacer()
+                Stepper("Play \(macro.repeatCount)×", value: $macro.repeatCount, in: Macro.repeatRange)
+            }
+
+            HStack {
+                Spacer()
+                Button("Cancel", action: onCancel)
+                Button("Save") { onSave(macro) }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(macro.steps.isEmpty)
+            }
+        }
+        .padding(20)
+        .frame(width: 460)
+    }
+}
