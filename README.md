@@ -59,6 +59,16 @@ so you only set it up once.
 
 ## Install
 
+**With Homebrew:**
+
+```bash
+brew install --cask vishwanath16/tap/sidekick-mouse
+```
+
+Then allow SideKick under **System Settings → Privacy & Security → Accessibility** (step 4 below).
+
+**By hand:**
+
 1. Download [SideKick.zip](https://github.com/vishwanath16/SideKick/releases/latest/download/SideKick.zip) from the [latest release](../../releases/latest) and unzip it.
 2. Move **SideKick.app** to your **Applications** folder.
 3. Open it. The app isn't notarized by Apple, so the first time macOS will block it. To allow it:
