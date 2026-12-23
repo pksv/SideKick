@@ -140,3 +140,19 @@ struct Macro: Codable, Hashable {
         return "Macro: \(keys)" + (repeatCount > 1 ? " ×\(repeatCount)" : "")
     }
 }
+
+extension Macro {
+    private enum CodingKeys: String, CodingKey { case steps, repeatCount }
+
+    /// Limits values from edited or imported settings files, like the other settings above.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        steps = try c.decode([MacroStep].self, forKey: .steps).map {
+            var step = $0
+            step.delay = min(max(step.delay, Self.delayRange.lowerBound), Self.delayRange.upperBound)
+            return step
+        }
+        let count = try c.decodeIfPresent(Int.self, forKey: .repeatCount) ?? 1
+        repeatCount = min(max(count, Self.repeatRange.lowerBound), Self.repeatRange.upperBound)
+    }
+}
